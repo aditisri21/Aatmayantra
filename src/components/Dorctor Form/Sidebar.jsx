@@ -1,86 +1,112 @@
-// import React from 'react'
+// import React from "react";
 
 // const Sidebar = () => {
 //   return (
-//     <div>
-//         <nav>
-//       <Link to=""><li>Personal Detail</li></Link>
-//       <Link to=""><li>Documentation</li></Link>
-//       <Link to=""><li>Certification</li></Link>    
-//       <Link to=""><li>Bank Detail</li></Link>
-//       </nav>
-//     </div>
-//   )
-// }
+//     <div className="w-[260px] bg-[#f5f7f6] p-5">
 
-// export default Sidebar
+//       {/* 🔹 Profile Card */}
+//       <div className="bg-white rounded-xl shadow-md p-5 flex flex-col items-center">
+
+//         {/* Profile Image */}
+//         <div className="w-28 h-28 rounded-full bg-gray-300 mb-4 relative flex items-center justify-center">
+//           <span className="text-3xl">👩‍⚕️</span>
+
+//           {/* Camera icon */}
+//           <div className="absolute bottom-1 right-1 bg-white p-1 rounded-full shadow text-xs">
+//             📷
+//           </div>
+//         </div>
+
+//         {/* Name */}
+//         <h3 className="text-green-700 font-semibold text-center">
+//           Hey Dr. Name !
+//         </h3>
+
+//         {/* Position */}
+//         <p className="text-sm text-gray-500 mb-6">Position</p>
+
+//         {/* 🔥 Vector Image */}
+//         <img
+//           src="https://cdn-icons-png.flaticon.com/512/4140/4140048.png"
+//           alt="illustration"
+//           className="w-full"
+//         />
+//       </div>
+
+//     </div>
+//   );
+// };
+
+// export default Sidebar;
+
+
+
+
+
+
+
 
 
 
 
 import React from "react";
-import { User, FileText, FileCheck, CreditCard } from "lucide-react";
+import { useLocation } from "react-router-dom";
+
+// 🔥 Import images
+import step1 from "../../assets/drstep1.svg";
+import step2 from "../../assets/drstep2.svg";
+import step3 from "../../assets/drstep3.svg";
+import step4 from "../../assets/drstep4.svg";
 
 const Sidebar = () => {
+  const location = useLocation();
+
+  // 🔥 Route ke hisaab se image select
+  const getImage = () => {
+    switch (location.pathname) {
+      case "/":
+        return step1;
+      case "/certification":
+        return step2;
+      case "/documentation":
+        return step3;
+      case "/bank":
+        return step4;
+      default:
+        return step1;
+    }
+  };
+
   return (
-    <div className="w-[260px] h-screen bg-[#eaf3f2] p-6 flex flex-col justify-between">
-      
-      {/* Logo */}
-      <div>
-        <div className="flex items-center gap-3 mb-10">
-          <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow">
-            <span className="text-green-700 font-bold">A</span>
-          </div>
-          <h1 className="text-xl font-semibold text-gray-700">
-            AATMAYANTRA
-          </h1>
-        </div>
+    <div className="w-[260px] bg-[#f5f7f6] p-5">
 
-        {/* Steps */}
-        <div className="flex flex-col gap-8 relative">
+      {/* 🔹 Profile Card */}
+      <div className="bg-white rounded-xl shadow-md p-5 flex flex-col items-center">
 
-          {/* Line */}
-          <div className="absolute left-4 top-6 h-[250px] w-[2px] bg-gray-300"></div>
+        {/* Profile Image */}
+        <div className="w-28 h-28 rounded-full bg-gray-300 mb-4 relative flex items-center justify-center">
+          <span className="text-3xl">👩‍⚕️</span>
 
-          {/* Item */}
-          <div className="flex items-center gap-4">
-            <div className="w-8 h-8 rounded-full bg-green-700 text-white flex items-center justify-center z-10">
-              <User size={16} />
-            </div>
-            <p className="text-green-700 font-semibold">Personal Details</p>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center z-10">
-              <FileText size={16} />
-            </div>
-            <p className="text-gray-600">Certification</p>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center z-10">
-              <FileCheck size={16} />
-            </div>
-            <p className="text-gray-600">Documentation</p>
-          </div>
-
-          <div className="flex items-center gap-4">
-            <div className="w-8 h-8 rounded-full bg-gray-300 flex items-center justify-center z-10">
-              <CreditCard size={16} />
-            </div>
-            <p className="text-gray-600">Bank Details</p>
+          <div className="absolute bottom-1 right-1 bg-white p-1 rounded-full shadow text-xs">
+            📷
           </div>
         </div>
-      </div>
 
-      {/* Bottom Illustration */}
-      <div className="mt-10">
+        {/* Name */}
+        <h3 className="text-green-700 font-semibold text-center">
+          Hey Dr. Name !
+        </h3>
+
+        <p className="text-sm text-gray-500 mb-6">Position</p>
+
+        {/* 🔥 Dynamic Image */}
         <img
-          src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png"
-          alt="illustration"
-          className="w-full opacity-80"
+          src={getImage()}
+          alt="step illustration"
+          className="w-full transition-all duration-300"
         />
       </div>
+
     </div>
   );
 };
