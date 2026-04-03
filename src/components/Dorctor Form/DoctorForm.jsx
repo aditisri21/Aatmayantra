@@ -12,22 +12,32 @@ import BankDetail from "./BankDetail";
 
 const DoctorForm = () => {
   return (
-    <div className="h-screen flex flex-col">
+    <div>
 
-      
+      {/* 🔝 Fixed Header */}
       <Header />
-       <ProgressBar />    
-      <div className="flex flex-1">
-   
-        <Sidebar />
-        
-        <div className="flex-1 overflow-y-auto">
-          <Routes>
-            <Route index element={<PersonalDetail />} />
-            <Route path="certification" element={<Certification />} />
-            <Route path="documentation" element={<Documentation />} />
-            <Route path="bank" element={<BankDetail />} />
-          </Routes>
+
+      {/* 🔥 Header ke niche space */}
+      <div className="pt-[180px]">
+
+        {/* 🔥 ProgressBar (visible now) */}
+        <ProgressBar />
+
+        <div className="flex">
+
+          {/* Sidebar */}
+          <Sidebar />
+
+          {/* Content */}
+          <div className="ml-[260px] flex-1 p-6">
+            <Routes>
+              <Route index element={<PersonalDetail />} />
+              <Route path="certification" element={<Certification />} />
+              <Route path="documentation" element={<Documentation />} />
+              <Route path="bank" element={<BankDetail />} />
+            </Routes>
+          </div>
+
         </div>
 
       </div>

@@ -1,9 +1,9 @@
 import React from "react";
-import headerImg from "../../assets/drHeader.svg"; // path check kar lena
+import headerImg from "../../assets/drHeader.svg";
 
 const Header = () => {
   return (
-    <div className="w-full h-[180px]">
+    <div className="fixed top-0 left-0 w-full h-[180px] z-50">
       <img
         src={headerImg}
         alt="header"
